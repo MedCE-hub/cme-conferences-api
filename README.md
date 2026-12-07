@@ -2,19 +2,19 @@
 
 [![MedCE Hub CME conferences MCP server](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api/badges/score.svg)](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api)
 
-Free, open data on **663 US CME conferences** (medical conferences 2026-11-27 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
+Free, open data on **649 US CME conferences** (medical conferences 2026-11-30 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
 
 * **API docs (Swagger / OpenAPI):** https://api.medcehub.com/
 * **Format:** [JSON:API 1.1](https://jsonapi.org/), static files, no API key
 * **MCP server:** lets Claude, ChatGPT and other AI assistants search CME conferences and look up state CE requirements
-* **Updated:** regularly. Last build 2026-12-01
+* **Updated:** regularly. Last build 2026-12-07
 * **License:** data CC BY 4.0 (credit "MedCE Hub" with a link, see [LICENSE-DATA.md](LICENSE-DATA.md)), code MIT ([LICENSE](LICENSE))
 
 ## What is inside
 
 | Data | Count | Endpoint |
 |---|---|---|
-| CME conferences and CE meetings | 663 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
+| CME conferences and CE meetings | 649 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
 | One conference | | `/v1/conferences/{id}.json` |
 | CE / CME requirements (state × profession) | 884 records (1077 rules by license type), 52 US jurisdictions, 17 professions | [`/v1/requirements.json`](https://api.medcehub.com/v1/requirements.json), `/v1/requirements/{profession}/{state}.json` |
 | Professions | 17 | [`/v1/professions.json`](https://api.medcehub.com/v1/professions.json) |
@@ -39,28 +39,28 @@ A conference record (shortened):
 ```json
 {
   "type": "conferences",
-  "id": "gnydm-2026",
+  "id": "aes-2026",
   "attributes": {
-    "title": "Greater New York Dental Meeting 2026",
-    "start_date": "2026-11-27",
-    "end_date": "2026-12-01",
-    "city": "New York",
-    "state": "NY",
+    "title": "AES 2026 Annual Meeting",
+    "start_date": "2026-12-04",
+    "end_date": "2026-12-08",
+    "city": "Denver",
+    "state": "CO",
     "format": "in_person",
     "professions": [
-      "dental-hygienists",
-      "dentists"
+      "nurses",
+      "pharmacists",
+      "physicians"
     ],
     "specialties": [
-      "dental-hygiene",
-      "general-dentistry"
+      "neurology"
     ],
-    "credits_text": "ADA CERP · AGD PACE",
-    "official_url": "https://www.gnydm.com/educationce/education-information/",
-    "medcehub_url": "https://medcehub.com/events/gnydm-2026"
+    "credits_text": "28 AMA PRA Cat 1 · 28 ANCC CH · 28 ACPE",
+    "official_url": "https://www.aesnet.org/annual-meeting",
+    "medcehub_url": "https://medcehub.com/events/aes-2026"
   },
   "links": {
-    "self": "https://api.medcehub.com/v1/conferences/gnydm-2026.json"
+    "self": "https://api.medcehub.com/v1/conferences/aes-2026.json"
   }
 }
 ```
