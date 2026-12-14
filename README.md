@@ -2,23 +2,23 @@
 
 [![MedCE Hub CME conferences MCP server](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api/badges/score.svg)](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api)
 
-Free, open data on **649 US CME conferences** (medical conferences 2026-11-30 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
+Free, open data on **697 US CME conferences** (medical conferences 2026-11-30 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
 
 * **API docs (Swagger / OpenAPI):** https://api.medcehub.com/
 * **Format:** [JSON:API 1.1](https://jsonapi.org/), static files, no API key
 * **MCP server:** lets Claude, ChatGPT and other AI assistants search CME conferences and look up state CE requirements
-* **Updated:** regularly. Last build 2026-12-07
+* **Updated:** regularly. Last build 2026-12-14
 * **License:** data CC BY 4.0 (credit "MedCE Hub" with a link, see [LICENSE-DATA.md](LICENSE-DATA.md)), code MIT ([LICENSE](LICENSE))
 
 ## What is inside
 
 | Data | Count | Endpoint |
 |---|---|---|
-| CME conferences and CE meetings | 649 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
+| CME conferences and CE meetings | 697 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
 | One conference | | `/v1/conferences/{id}.json` |
 | CE / CME requirements (state × profession) | 884 records (1077 rules by license type), 52 US jurisdictions, 17 professions | [`/v1/requirements.json`](https://api.medcehub.com/v1/requirements.json), `/v1/requirements/{profession}/{state}.json` |
 | Professions | 17 | [`/v1/professions.json`](https://api.medcehub.com/v1/professions.json) |
-| Specialties | 71 | [`/v1/specialties.json`](https://api.medcehub.com/v1/specialties.json) |
+| Specialties | 73 | [`/v1/specialties.json`](https://api.medcehub.com/v1/specialties.json) |
 | States, mandatory topics, credit types | | `/v1/states.json`, `/v1/topics.json`, `/v1/credit-types.json` |
 
 Conferences cover physicians (CME), nurse practitioners and physician assistants, nurses, pharmacists, dentists, psychologists, social workers, therapists and veterinarians. Every record has dates, city and state, format (in person, online, hybrid), CME cruises, CME / CE credits (AMA PRA Category 1, ANCC, AANP, ACPE, ADA CERP, RACE ...), price, organizer, official link and the date the facts were checked on the official page.
@@ -39,28 +39,26 @@ A conference record (shortened):
 ```json
 {
   "type": "conferences",
-  "id": "aes-2026",
+  "id": "efacc-2027",
   "attributes": {
-    "title": "AES 2026 Annual Meeting",
-    "start_date": "2026-12-04",
-    "end_date": "2026-12-08",
-    "city": "Denver",
-    "state": "CO",
+    "title": "Eastern Food Allergy & Comorbidity Conference 2027",
+    "start_date": "2027-01-07",
+    "end_date": "2027-01-10",
+    "city": "Palm Beach",
+    "state": "FL",
     "format": "in_person",
     "professions": [
-      "nurses",
-      "pharmacists",
       "physicians"
     ],
     "specialties": [
-      "neurology"
+      "allergy-immunology"
     ],
-    "credits_text": "28 AMA PRA Cat 1 · 28 ANCC CH · 28 ACPE",
-    "official_url": "https://www.aesnet.org/annual-meeting",
-    "medcehub_url": "https://medcehub.com/events/aes-2026"
+    "credits_text": "17 AMA PRA Cat 1",
+    "official_url": "https://easternfoodallergyconference.org/registration",
+    "medcehub_url": "https://medcehub.com/events/efacc-2027"
   },
   "links": {
-    "self": "https://api.medcehub.com/v1/conferences/aes-2026.json"
+    "self": "https://api.medcehub.com/v1/conferences/efacc-2027.json"
   }
 }
 ```
