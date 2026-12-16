@@ -31,7 +31,7 @@ function configure(env) {
   if (configured) return configured;
   const cacheSeconds = Number(env.UPSTREAM_CACHE_SECONDS || 600);
   setCacheTtl(cacheSeconds);
-  setUpstreamOptions({ fetchInit: { cf: { cacheTtl: cacheSeconds, cacheEverything: true } }, shareInflight: false });
+  setUpstreamOptions({ fetchInit: cacheSeconds > 0 ? { cf: { cacheTtl: cacheSeconds, cacheEverything: true } } : {}, shareInflight: false, base: env.MEDCEHUB_API_BASE });
   configured = {
     maxBody: Number(env.MAX_BODY_BYTES || 65536),
     relaxed: parseCidrs(env.RELAXED_CIDRS ?? HOSTED_CLIENT_RANGES),

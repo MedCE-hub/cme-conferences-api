@@ -6,7 +6,7 @@ import { z } from "zod";
 
 export const VERSION = "1.0.1";
 const ENV = globalThis.process?.env || {}; // absent in runtimes without Node globals (Cloudflare Workers)
-const BASE = (ENV.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
+let BASE = (ENV.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
 const DEFAULT_TTL_SECONDS = 6 * 3600;
 const FETCH_TIMEOUT_MS = 10000;
 
@@ -26,7 +26,8 @@ export function setCacheTtl(seconds) {
  * Cloudflare cache options); shareInflight=false makes every caller do its own request instead of awaiting a promise
  * started by another request (Workers do not allow waiting on I/O of a different request).
  */
-export function setUpstreamOptions({ fetchInit, shareInflight: share } = {}) {
+export function setUpstreamOptions({ fetchInit, shareInflight: share, base } = {}) {
+  if (base) BASE = String(base).replace(/\/$/, "");
   if (fetchInit) extraFetchInit = fetchInit;
   if (share !== undefined) shareInflight = !!share;
 }

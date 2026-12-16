@@ -14,6 +14,9 @@ routes = [
 [vars]
 MAX_BODY_BYTES = "65536"
 UPSTREAM_CACHE_SECONDS = "600"
+# Same JSON files as api.medcehub.com, read from the repository: a Worker in the medcehub.com zone cannot fetch the
+# api subdomain directly (the zone TLS mode sends the subrequest over http and the host redirects it back to https).
+MEDCEHUB_API_BASE = "https://raw.githubusercontent.com/MedCE-hub/cme-conferences-api/main/docs/v1"
 # RELAXED_CIDRS = "" # default: the outbound ranges of large hosted MCP clients (see src/cidr.js)
 
 # Per-address limits (period must be 10 or 60 seconds). namespace_id is any number unique in the account.
