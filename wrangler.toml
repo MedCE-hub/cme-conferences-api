@@ -3,7 +3,7 @@ name = "medcehub-mcp"
 main = "worker/index.js"
 compatibility_date = "2026-11-20"
 compatibility_flags = ["nodejs_compat"]
-workers_dev = true
+workers_dev = false
 
 # Custom domain: uncomment after the medcehub.com zone is in this Cloudflare account. Wrangler then creates the
 # DNS record and the certificate for mcp.medcehub.com itself.
