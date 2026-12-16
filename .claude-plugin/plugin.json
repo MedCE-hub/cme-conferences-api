@@ -1,6 +1,6 @@
 {
   "name": "medcehub",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "US continuing medical education data for Claude: CME/CE conferences for 2026 and 2027 and state CE license requirements for 17 health professions in all 50 states, DC and Puerto Rico. Public data from MedCE Hub, CC BY 4.0.",
   "author": {
     "name": "MedCE Hub",

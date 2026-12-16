@@ -4,13 +4,24 @@
   "title": "MedCE Hub: CME conferences",
   "description": "Search US CME conferences and look up CE / CME license renewal requirements by state.",
   "websiteUrl": "https://medcehub.com/",
-  "repository": { "url": "https://github.com/MedCE-hub/cme-conferences-api", "source": "github" },
-  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/MedCE-hub/cme-conferences-api",
+    "source": "github"
+  },
+  "version": "1.1.0",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/medce-hub/cme-conferences-api:1.0.1",
-      "transport": { "type": "stdio" }
+      "identifier": "ghcr.io/medce-hub/cme-conferences-api:1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.medcehub.com/mcp"
     }
   ]
 }

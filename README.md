@@ -76,7 +76,9 @@ Tools:
 | `get_ce_requirements` | CE / CME requirements for one profession in one state |
 | `list_reference` | Valid ids for professions, specialties, states, topics, credit types |
 
-Claude Desktop, Claude Code or any MCP client (Node 18+):
+Remote server (no install, no sign-in): `https://mcp.medcehub.com/mcp` (Streamable HTTP). Add it as a custom connector in Claude, ChatGPT or any client that supports remote MCP servers.
+
+Local server for Claude Desktop, Claude Code or any MCP client (Node 18+):
 
 ```json
 {
