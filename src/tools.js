@@ -1,24 +1,39 @@
-// Tool definitions of the MedCE Hub MCP server, shared by the stdio entry (server.js) and the HTTP entry (http.js).
+// Tool definitions of the MedCE Hub MCP server, shared by the stdio entry (server.js), the HTTP entry (http.js) and the
+// Cloudflare Worker entry (worker/index.js).
 // All tools are read-only: they read the static JSON:API at api.medcehub.com and keep the files in memory for a while.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
 export const VERSION = "1.0.1";
-const BASE = (process.env.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
+const ENV = globalThis.process?.env || {}; // absent in runtimes without Node globals (Cloudflare Workers)
+const BASE = (ENV.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
 const DEFAULT_TTL_SECONDS = 6 * 3600;
 const FETCH_TIMEOUT_MS = 10000;
 
 const cache = new Map(); // path -> { at, doc }
 const inflight = new Map(); // path -> Promise, so parallel calls share one upstream request
-let ttlMs = Number(process.env.MEDCEHUB_CACHE_TTL_SECONDS || DEFAULT_TTL_SECONDS) * 1000;
+let ttlMs = Number(ENV.MEDCEHUB_CACHE_TTL_SECONDS || DEFAULT_TTL_SECONDS) * 1000;
+let extraFetchInit = {};
+let shareInflight = true;
 
 /** Changes how long upstream JSON stays in memory (the HTTP entry uses a shorter time than stdio). */
 export function setCacheTtl(seconds) {
   ttlMs = Number(seconds) * 1000;
 }
 
+/**
+ * Runtime specific upstream settings. fetchInit is merged into every upstream fetch (the Worker entry passes
+ * Cloudflare cache options); shareInflight=false makes every caller do its own request instead of awaiting a promise
+ * started by another request (Workers do not allow waiting on I/O of a different request).
+ */
+export function setUpstreamOptions({ fetchInit, shareInflight: share } = {}) {
+  if (fetchInit) extraFetchInit = fetchInit;
+  if (share !== undefined) shareInflight = !!share;
+}
+
 async function load(path) {
   const res = await fetch(`${BASE}/${path}`, {
+    ...extraFetchInit,
     headers: { Accept: "application/vnd.api+json, application/json", "User-Agent": `medcehub-mcp/${VERSION}` },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
@@ -30,7 +45,7 @@ async function load(path) {
 export async function get(path) {
   const hit = cache.get(path);
   if (hit && Date.now() - hit.at < ttlMs) return hit.doc;
-  if (inflight.has(path)) return inflight.get(path);
+  if (shareInflight && inflight.has(path)) return inflight.get(path);
   const p = load(path)
     .then((doc) => {
       cache.set(path, { at: Date.now(), doc });
@@ -40,8 +55,8 @@ export async function get(path) {
       if (hit) return hit.doc; // upstream down: serve the last good copy rather than fail
       throw e;
     })
-    .finally(() => inflight.delete(path));
-  inflight.set(path, p);
+    .finally(() => inflight.get(path) === p && inflight.delete(path));
+  if (shareInflight) inflight.set(path, p);
   return p;
 }
 

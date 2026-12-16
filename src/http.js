@@ -12,27 +12,9 @@ import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer as createMcpServer, setCacheTtl, VERSION } from "./tools.js";
+import { ANTHROPIC_OUTBOUND, inCidrs, parseCidrs } from "./cidr.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
-// https://platform.claude.com/docs/en/api/ip-addresses (outbound: connectors)
-const ANTHROPIC_OUTBOUND = "160.79.104.0/21,153.61.208.0/20";
-
-function ip4(s) {
-  const m = /^(?:::ffff:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s || "");
-  return m ? ((+m[1] << 24) | (+m[2] << 16) | (+m[3] << 8) | +m[4]) >>> 0 : null;
-}
-function parseCidrs(list) {
-  return list.split(",").map((c) => c.trim()).filter(Boolean).map((c) => {
-    const [addr, bits] = c.split("/");
-    const n = Number(bits ?? 32);
-    const mask = n === 0 ? 0 : (~0 << (32 - n)) >>> 0;
-    return { net: (ip4(addr) & mask) >>> 0, mask };
-  });
-}
-const inCidrs = (ip, cidrs) => {
-  const v = ip4(ip);
-  return v !== null && cidrs.some((c) => ((v & c.mask) >>> 0) === c.net);
-};
 
 /** Fixed one-minute windows per client address. */
 function rateLimiter(perMin, relaxedPerMin, relaxed) {
