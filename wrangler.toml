@@ -7,9 +7,9 @@ workers_dev = true
 
 # Custom domain: uncomment after the medcehub.com zone is in this Cloudflare account. Wrangler then creates the
 # DNS record and the certificate for mcp.medcehub.com itself.
-# routes = [
-#   { pattern = "mcp.medcehub.com", custom_domain = true }
-# ]
+routes = [
+  { pattern = "mcp.medcehub.com", custom_domain = true }
+]
 
 [vars]
 MAX_BODY_BYTES = "65536"

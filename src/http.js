@@ -5,14 +5,14 @@
 //   GET  /mcp      405 (no server-initiated stream in stateless mode, as the transport spec allows)
 //   GET  /healthz  liveness, no upstream call
 // Settings (environment): PORT (8787), HOST (127.0.0.1), MCP_TRUST_PROXY=1 to take the client address from X-Real-IP set by
-// the local reverse proxy, RATE_LIMIT_PER_MIN (60), RATE_LIMIT_RELAXED_PER_MIN (600) for RELAXED_CIDRS (Anthropic outbound
-// ranges by default: every Claude user arrives from them), MAX_BODY_BYTES (65536), MAX_INFLIGHT (32),
+// the local reverse proxy, RATE_LIMIT_PER_MIN (60), RATE_LIMIT_RELAXED_PER_MIN (600) for RELAXED_CIDRS (hosted MCP client
+// ranges by default: many users share them), MAX_BODY_BYTES (65536), MAX_INFLIGHT (32),
 // MEDCEHUB_CACHE_TTL_SECONDS (600 here).
 import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer as createMcpServer, setCacheTtl, VERSION } from "./tools.js";
-import { ANTHROPIC_OUTBOUND, inCidrs, parseCidrs } from "./cidr.js";
+import { HOSTED_CLIENT_RANGES, inCidrs, parseCidrs } from "./cidr.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
 
@@ -78,7 +78,7 @@ export async function startHttpServer(opts = {}) {
   const limited = rateLimiter(
     Number(opts.ratePerMin ?? env("RATE_LIMIT_PER_MIN", 60)),
     Number(opts.relaxedPerMin ?? env("RATE_LIMIT_RELAXED_PER_MIN", 600)),
-    parseCidrs(opts.relaxedCidrs ?? env("RELAXED_CIDRS", ANTHROPIC_OUTBOUND)),
+    parseCidrs(opts.relaxedCidrs ?? env("RELAXED_CIDRS", HOSTED_CLIENT_RANGES)),
   );
   setCacheTtl(opts.cacheTtlSeconds ?? env("MEDCEHUB_CACHE_TTL_SECONDS", 600));
   const quiet = opts.quiet ?? false;

@@ -1,7 +1,7 @@
 // IPv4 CIDR matching for rate-limit allowlists, shared by the Node HTTP entry and the Cloudflare Worker entry.
 
-// https://platform.claude.com/docs/en/api/ip-addresses (outbound: connectors)
-export const ANTHROPIC_OUTBOUND = "160.79.104.0/21,153.61.208.0/20";
+// Published outbound ranges of large hosted MCP clients (many users share them).
+export const HOSTED_CLIENT_RANGES = "160.79.104.0/21,153.61.208.0/20";
 
 export function ip4(s) {
   const m = /^(?:::ffff:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s || "");

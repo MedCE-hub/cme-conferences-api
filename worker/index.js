@@ -8,7 +8,7 @@
 // bindings no limit is applied. Settings (vars): MAX_BODY_BYTES, UPSTREAM_CACHE_SECONDS, RELAXED_CIDRS.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createServer as createMcpServer, setCacheTtl, setUpstreamOptions, VERSION } from "../src/tools.js";
-import { ANTHROPIC_OUTBOUND, inCidrs, parseCidrs } from "../src/cidr.js";
+import { HOSTED_CLIENT_RANGES, inCidrs, parseCidrs } from "../src/cidr.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -34,7 +34,7 @@ function configure(env) {
   setUpstreamOptions({ fetchInit: { cf: { cacheTtl: cacheSeconds, cacheEverything: true } }, shareInflight: false });
   configured = {
     maxBody: Number(env.MAX_BODY_BYTES || 65536),
-    relaxed: parseCidrs(env.RELAXED_CIDRS ?? ANTHROPIC_OUTBOUND),
+    relaxed: parseCidrs(env.RELAXED_CIDRS ?? HOSTED_CLIENT_RANGES),
   };
   return configured;
 }
