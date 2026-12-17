@@ -4,7 +4,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.1.1";
 const ENV = globalThis.process?.env || {}; // absent in runtimes without Node globals (Cloudflare Workers)
 let BASE = (ENV.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
 const DEFAULT_TTL_SECONDS = 6 * 3600;
