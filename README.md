@@ -2,19 +2,19 @@
 
 [![MedCE Hub CME conferences MCP server](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api/badges/score.svg)](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api)
 
-Free, open data on **697 US CME conferences** (medical conferences 2026-11-30 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
+Free, open data on **695 US CME conferences** (medical conferences 2027-01-07 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
 
 * **API docs (Swagger / OpenAPI):** https://api.medcehub.com/
 * **Format:** [JSON:API 1.1](https://jsonapi.org/), static files, no API key
 * **MCP server:** lets Claude, ChatGPT and other AI assistants search CME conferences and look up state CE requirements
-* **Updated:** regularly. Last build 2026-12-14
+* **Updated:** regularly. Last build 2026-12-21
 * **License:** data CC BY 4.0 (credit "MedCE Hub" with a link, see [LICENSE-DATA.md](LICENSE-DATA.md)), code MIT ([LICENSE](LICENSE))
 
 ## What is inside
 
 | Data | Count | Endpoint |
 |---|---|---|
-| CME conferences and CE meetings | 697 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
+| CME conferences and CE meetings | 695 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
 | One conference | | `/v1/conferences/{id}.json` |
 | CE / CME requirements (state × profession) | 884 records (1077 rules by license type), 52 US jurisdictions, 17 professions | [`/v1/requirements.json`](https://api.medcehub.com/v1/requirements.json), `/v1/requirements/{profession}/{state}.json` |
 | Professions | 17 | [`/v1/professions.json`](https://api.medcehub.com/v1/professions.json) |
@@ -76,9 +76,7 @@ Tools:
 | `get_ce_requirements` | CE / CME requirements for one profession in one state |
 | `list_reference` | Valid ids for professions, specialties, states, topics, credit types |
 
-Remote server (no install, no sign-in): `https://mcp.medcehub.com/mcp` (Streamable HTTP). Add it as a custom connector in Claude, ChatGPT or any client that supports remote MCP servers.
-
-Local server for Claude Desktop, Claude Code or any MCP client (Node 18+):
+Claude Desktop, Claude Code or any MCP client (Node 18+):
 
 ```json
 {
