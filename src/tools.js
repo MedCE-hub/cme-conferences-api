@@ -4,7 +4,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-export const VERSION = "1.1.1";
+export const VERSION = "1.1.2";
 const ENV = globalThis.process?.env || {}; // absent in runtimes without Node globals (Cloudflare Workers)
 let BASE = (ENV.MEDCEHUB_API_BASE || "https://api.medcehub.com/v1").replace(/\/$/, "");
 const DEFAULT_TTL_SECONDS = 6 * 3600;
@@ -82,9 +82,37 @@ function brief(c) {
 
 const KINDS = ["professions", "specialties", "states", "topics", "credit-types", "requirements"];
 
+// Sent to the client when it connects, so an assistant knows the order of calls before it tries a filter.
+const INSTRUCTIONS =
+  "US CME conferences and state CE / CME license renewal requirements from MedCE Hub. " +
+  "Profession, specialty and topic filters take ids, e.g. nurses, family-medicine, opioid_prescribing. " +
+  "Look up ids with list_reference first, then call search_conferences or get_ce_requirements. " +
+  "Free words such as a city or an organizer go into query. Cite records with their medcehub_url.";
+
+const norm = (v) => String(v).toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** For a filter value that is not a known id: an error text with the closest ids, or null when the value is valid. */
+async function unknownId(kind, field, value) {
+  const rows = (await get(`${kind}.json`)).data;
+  if (rows.some((r) => r.id === value)) return null;
+  const v = norm(value);
+  const near = rows
+    .filter((r) => {
+      const id = norm(r.id);
+      return v && (id.includes(v) || v.includes(id) || norm(r.attributes.name || "").includes(v));
+    })
+    .slice(0, 5)
+    .map((r) => r.id);
+  const tip = near.length ? `Did you mean: ${near.join(", ")}?` : `No id looks like it.`;
+  return `"${value}" is not a ${field} id. ${tip} list_reference with kind=${kind} returns all valid ids.`;
+}
+
 /** A new McpServer with all four tools. Cheap to create: the data cache is shared by every instance. */
 export function createServer() {
-  const server = new McpServer({ name: "medcehub-cme-conferences", title: "MedCE Hub: CME conferences", version: VERSION });
+  const server = new McpServer(
+    { name: "medcehub-cme-conferences", title: "MedCE Hub: CME conferences", version: VERSION },
+    { instructions: INSTRUCTIONS },
+  );
 
   server.registerTool(
     "search_conferences",
@@ -92,8 +120,8 @@ export function createServer() {
       title: "Search US CME conferences",
       description:
         "Find upcoming US CME conferences and CE meetings (physicians, NPs, PAs, nurses, pharmacists, dentists, " +
-        "psychologists, social workers, veterinarians). Filters combine with AND. Valid profession, specialty and topic ids " +
-        "come from list_reference. Returns short records; use get_conference for the full record.",
+        "psychologists, social workers, veterinarians). Filters combine with AND. profession, specialty and topic take ids, " +
+        "not free words: call list_reference first to get them. Returns short records; use get_conference for the full record.",
       inputSchema: {
         query: z.string().max(200).optional().describe("Words to match in title, series, organizer or city, e.g. 'cardiology' or 'Hawaii'"),
         profession: slug.optional().describe("Profession id, e.g. physicians, nurse-practitioners, physician-assistants, nurses"),
@@ -109,6 +137,11 @@ export function createServer() {
       annotations: { title: "Search US CME conferences", ...READ_ONLY },
     },
     async (f) => {
+      // An unknown id would match nothing; say so instead of returning an empty list.
+      for (const [kind, field] of [["professions", "profession"], ["specialties", "specialty"], ["topics", "topic"]]) {
+        const problem = f[field] && (await unknownId(kind, field, f[field]));
+        if (problem) return fail(problem);
+      }
       const doc = await get("conferences.json");
       const from = f.from || new Date().toISOString().slice(0, 10);
       const q = (f.query || "").toLowerCase().split(/\s+/).filter(Boolean);

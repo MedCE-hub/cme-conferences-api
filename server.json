@@ -31,11 +31,11 @@
     "url": "https://github.com/MedCE-hub/cme-conferences-api",
     "source": "github"
   },
-  "version": "1.1.1",
+  "version": "1.1.2",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/medce-hub/cme-conferences-api:1.1.1",
+      "identifier": "ghcr.io/medce-hub/cme-conferences-api:1.1.2",
       "transport": {
         "type": "stdio"
       }

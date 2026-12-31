@@ -19,7 +19,16 @@ const r = await call("get_ce_requirements", { profession: "nurses", state: "TX" 
 console.log("TX nurses", r.board_name, r.rules.length);
 const bad = await call("get_ce_requirements", { profession: "nurses", state: "ZZ" });
 console.log("missing", bad.error ? "ok" : "FAIL");
+const hint = c.getInstructions() || "";
+console.log("instructions", hint.includes("list_reference") ? "ok" : "FAIL");
+const wrongProf = await call("search_conferences", { profession: "nurse" });
+console.log("unknown profession", wrongProf.error);
+const wrongTopic = await call("search_conferences", { topic: "pharma" });
+console.log("unknown topic", wrongTopic.error);
+const okTopic = await call("search_conferences", { profession: "nurses", topic: "pharmacology" });
+console.log("nurses pharmacology", okTopic.total, okTopic.error ? "FAIL" : "ok");
 const ref = await call("list_reference", { kind: "professions" });
 console.log("professions", ref.length);
 await c.close();
-if (!s.total || !one.title || !r.rules.length || !bad.error) process.exit(1);
+const hintsOk = hint.includes("list_reference") && /nurses/.test(wrongProf.error || "") && /pharmacology/.test(wrongTopic.error || "") && !okTopic.error;
+if (!s.total || !one.title || !r.rules.length || !bad.error || !hintsOk) process.exit(1);
