@@ -2,23 +2,23 @@
 
 [![MedCE Hub CME conferences MCP server](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api/badges/score.svg)](https://glama.ai/mcp/servers/MedCE-hub/cme-conferences-api)
 
-Free, open data on **694 US CME conferences** (medical conferences 2027-01-07 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
+Free, open data on **731 US CME conferences** (medical conferences 2027-01-07 to 2031-02-22) and **CE / CME requirements by state**, from [MedCE Hub](https://medcehub.com), the directory of continuing medical education conferences in the United States.
 
 * **API docs (Swagger / OpenAPI):** https://api.medcehub.com/
 * **Format:** [JSON:API 1.1](https://jsonapi.org/), static files, no API key
 * **MCP server:** lets Claude, ChatGPT and other AI assistants search CME conferences and look up state CE requirements
-* **Updated:** regularly. Last build 2027-01-01
+* **Updated:** regularly. Last build 2027-01-02
 * **License:** data CC BY 4.0 (credit "MedCE Hub" with a link, see [LICENSE-DATA.md](LICENSE-DATA.md)), code MIT ([LICENSE](LICENSE))
 
 ## What is inside
 
 | Data | Count | Endpoint |
 |---|---|---|
-| CME conferences and CE meetings | 694 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
+| CME conferences and CE meetings | 731 | [`/v1/conferences.json`](https://api.medcehub.com/v1/conferences.json) |
 | One conference | | `/v1/conferences/{id}.json` |
-| CE / CME requirements (state × profession) | 884 records (1077 rules by license type), 52 US jurisdictions, 17 professions | [`/v1/requirements.json`](https://api.medcehub.com/v1/requirements.json), `/v1/requirements/{profession}/{state}.json` |
+| CE / CME requirements (state × profession) | 884 records (1079 rules by license type), 52 US jurisdictions, 17 professions | [`/v1/requirements.json`](https://api.medcehub.com/v1/requirements.json), `/v1/requirements/{profession}/{state}.json` |
 | Professions | 17 | [`/v1/professions.json`](https://api.medcehub.com/v1/professions.json) |
-| Specialties | 73 | [`/v1/specialties.json`](https://api.medcehub.com/v1/specialties.json) |
+| Specialties | 74 | [`/v1/specialties.json`](https://api.medcehub.com/v1/specialties.json) |
 | States, mandatory topics, credit types | | `/v1/states.json`, `/v1/topics.json`, `/v1/credit-types.json` |
 
 Conferences cover physicians (CME), nurse practitioners and physician assistants, nurses, pharmacists, dentists, psychologists, social workers, therapists and veterinarians. Every record has dates, city and state, format (in person, online, hybrid), CME cruises, CME / CE credits (AMA PRA Category 1, ANCC, AANP, ACPE, ADA CERP, RACE ...), price, organizer, official link and the date the facts were checked on the official page.
